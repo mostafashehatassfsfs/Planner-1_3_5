@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+body {
+  background-color: #FBFBFA !important;
+  color: #1A1A1A !important;
+}
+
+@layer utilities {
+  @media print {
+    /* Hide non-printable controls */
+    .print\:hidden {
+      display: none !important;
+    }
+    
+    /* Global print resets */
+    html, body, #root, main {
+      background: #ffffff !important;
+      color: #000000 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+    }
+
+    @page {
+      size: A4;
+      margin: 1.5cm;
+    }
+
+    /* Flat layout for printable planner sheets */
+    .bg-white, 
+    .bg-gradient-to-br, 
+    .from-gray-50, 
+    .to-white {
+      background: transparent !important;
+      border: none !important;
+      border-bottom: 1px solid #e5e7eb !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0.5rem 0 !important;
+      margin-bottom: 1rem !important;
+    }
+
+    /* Strict black text for readability on ink-jet/laser prints */
+    h1, h2, h3, h4, span, input, textarea {
+      color: #000000 !important;
+    }
+
+    /* Keep checkboxes clear and printable */
+    button[aria-label^="Mark task"] {
+      border: 1.5px solid #000000 !important;
+      background-color: transparent !important;
+      border-radius: 2px !important;
+      width: 14px !important;
+      height: 14px !important;
+    }
+
+    button[aria-label^="Mark task"] svg {
+      stroke: #000000 !important;
+      width: 10px !important;
+      height: 10px !important;
+    }
+
+    /* Notes section print lines */
+    textarea {
+      border: none !important;
+      border-bottom: 1px dashed #cccccc !important;
+      border-radius: 0 !important;
+    }
+  }
+}
